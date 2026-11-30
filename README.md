@@ -73,12 +73,6 @@ Appen bruker Entra ID via `token-validation-spring`. Nais begrenser brukertilgan
 
 ## Drift
 
-Docker-imaget bruker Chainguard JRE med OpenJDK 27 fra Navs pull-through-registry og kjører som nonroot. Maven og CI bygger fortsatt med Java 25. JVM-en starter med `-Xms270M`, og Java-agenten fra Nais bruker `JAVA_TOOL_OPTIONS`.
-
-`logback.version` i POM-en overstyrer Spring Boots standardversjon for å rette CVE-2026-19880 og CVE-2026-104721. Både `logback-classic` og `logback-core` bruker 1.6.8.
-
-`tomcat.version` er satt til 11.0.29 for sikkerhetsrettelser i embedded Tomcat.
-
 [GitHub Actions](.github/workflows/master.yml) bygger, tester og deployer til `dev-fss` og `prod-fss` ved push til `master`. Prod-steget utelates hvis commit-meldingen inneholder `ci skip`. [Nais-manifestet](nais/app/backend.yaml) bruker variabler fra [dev](nais/dev.json) og [prod](nais/prod.json).
 
 Logger sendes til Elastic og Loki. Nais aktiverer OpenTelemetry auto-instrumentering med Java-agent. Prometheus-metrikkene brukes i Grafana for visualisering og varsling.
