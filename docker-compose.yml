@@ -7,7 +7,7 @@ services:
       - "3000:80"
 
   wonderwall:
-    image: ghcr.io/nais/wonderwall:2026-11-12-160159-fb33359
+    image: ghcr.io/nais/wonderwall:2026-11-27-142436-efe71d6
     #todo oppdater navn
     command:
       - "--bind-address"
