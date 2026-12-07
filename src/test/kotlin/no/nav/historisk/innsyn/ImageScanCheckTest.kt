@@ -64,7 +64,7 @@ class ImageScanCheckTest {
     private fun checkReport(report: String): CheckResult {
         val reportPath = tempDir.resolve("image-scan.json")
         Files.writeString(reportPath, report)
-        val process = ProcessBuilder("bash", script.toString(), reportPath.toString())
+        val process = ProcessBuilder("/bin/bash", script.toString(), reportPath.toString())
             .redirectErrorStream(true)
             .start()
         val output = process.inputStream.bufferedReader().use { it.readText() }
