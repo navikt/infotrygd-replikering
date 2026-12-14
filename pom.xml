@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.1.2</version>
+		<version>4.2.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>no.nav.historisk</groupId>
@@ -22,7 +22,7 @@
 		<token-validation.version>5.0.30</token-validation.version>
 		<mock-oauth2-server.version>7.0.2</mock-oauth2-server.version>
 		<datasource-proxy.version>1.11.1</datasource-proxy.version>
-		<springdoc-openapi-ui.version>3.2.0</springdoc-openapi-ui.version>
+		<springdoc-openapi-ui.version>3.2.1</springdoc-openapi-ui.version>
 		<logstash-logback-encoder.version>9.0</logstash-logback-encoder.version>
 		<logback.version>1.6.8</logback.version>
 		<ojdbc11.version>23.26.4.0.0</ojdbc11.version>
