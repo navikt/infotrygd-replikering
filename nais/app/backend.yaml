@@ -56,7 +56,6 @@ spec:
   observability:
     logging:
       destinations:
-        - id: elastic
         - id: loki
     autoInstrumentation:
       enabled: true

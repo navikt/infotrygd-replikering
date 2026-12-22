@@ -1,22 +1,22 @@
-# AGENTS.md — infotrygd-replikering
+# AGENTS.md for infotrygd-replikering
 
 `infotrygd-replikering` overvåker replikering av Infotrygd-tabeller og eksponerer forsinkelse som Prometheus-metrikker.
 
-## Tech Stack
+## Teknologistakk
 
-- Java 25, Kotlin 2.4.0, Spring Boot 4.1.2, Maven
-- Oracle DB (OJDBC) med HikariCP (pool-size 2)
-- Vault for database-credentials (on-prem)
-- Azure AD (token-validation-spring) for autentisering
-- Prometheus / Micrometer for metrikker
+Prosjektet bruker Kotlin, Java, Spring Boot og Maven. Se [pom.xml](pom.xml) for versjoner og avhengigheter.
+
+- Oracle med OJDBC, HikariCP og JPA/Hibernate
+- `token-validation-spring` for validering av tokener fra Azure AD
+- Micrometer for Prometheus-metrikker
 - Springdoc/OpenAPI for Swagger
 
-## Build & Test Commands
+## Bygg og test
 
 ```bash
-mvn test        # Run tests
-mvn verify      # Build and test
-mvn package     # Package without running tests: mvn package -DskipTests
+mvn test        # Kjør tester
+mvn verify      # Bygg og kjør alle byggsjekker, inkludert tester
+mvn package     # Bygg pakken, med tester
 ```
 
 ## Project Structure
@@ -55,27 +55,17 @@ src/
 
 ## Lokal utvikling
 
-Start `DevMain.kt` (profilene `dev`, `demoData`, `debug-sql`) med Oracle i Testcontainers:
-
-```bash
-make backend-demo
-```
-
-Profilen `dev` validerer tokens mot mock-OIDC på port 8102:
+Start mock-OIDC i én terminal. Profilen `dev` bruker mock-OIDC på port 8102 til tokenvalidering:
 
 ```bash
 docker compose up mock-oidc
 ```
 
-Profilen `noauth` slår av token-validering.
+Kjør demokommandoen fra reporoten i en annen terminal. Den starter `DevMain.kt` med profilene `dev`, `demoData` og `debug-sql`, og Oracle i Testcontainers:
 
-## Code Style
-
-### Minimal Editing
-
-When fixing a bug or implementing a feature, change only what is necessary.
-Do not rename variables, restructure working code, or refactor beyond the task at hand.
-Keep diffs small and focused so they are easy to review.
+```bash
+APP_DEFAULT_SCHEMA=test make backend-demo
+```
 
 ## Git Workflow
 
@@ -87,9 +77,7 @@ Merge changes through a pull request after tests pass and required review is com
 
 ### ✅ Always
 
-- Run tests after changes
 - Follow existing code patterns in the project
-- Preserve existing code structure — do not reorganize or refactor beyond the task
 - Validate all external input
 
 ### ⚠️ Ask First
