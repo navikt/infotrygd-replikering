@@ -75,7 +75,7 @@ Appen bruker Entra ID via `token-validation-spring`. Nais begrenser brukertilgan
 
 [GitHub Actions](.github/workflows/master.yml) bygger, tester og deployer til `dev-fss` og `prod-fss` ved push til `master`. Prod-steget utelates hvis commit-meldingen inneholder `ci skip`. [Nais-manifestet](nais/app/backend.yaml) bruker variabler fra [dev](nais/dev.json) og [prod](nais/prod.json).
 
-Logger sendes til Elastic og Loki. Nais aktiverer OpenTelemetry auto-instrumentering med Java-agent. Prometheus-metrikkene brukes i Grafana for visualisering og varsling.
+Applikasjonslogger sendes til Loki. Nais aktiverer OpenTelemetry auto-instrumentering med Java-agent. Prometheus-metrikkene brukes i Grafana for visualisering og varsling.
 
 [Alertet](nais/alert.yml) varsler `#infotrygd_replikering_alerts` når en tabell har over én times forsinkelse i 15 minutter. Det evaluerer hverdager kl. 06–15 UTC (08–17 sommertid, 07–16 vintertid i Norge). Helligdager på ukedager er ikke unntatt.
 
