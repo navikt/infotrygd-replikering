@@ -1,6 +1,5 @@
-package no.nav.test
+package no.nav.historisk.innsyn
 
-import no.nav.historisk.innsyn.SecurityConfigurationDev
 import no.nav.historisk.innsyn.testutil.annotation.IntegrationTest
 import no.nav.security.mock.oauth2.MockOAuth2Server
 import org.assertj.core.api.Assertions.assertThat
@@ -19,7 +18,7 @@ import org.springframework.web.client.HttpClientErrorException
 import org.springframework.web.client.RestTemplate
 
 @IntegrationTest
-@Import(SecurityConfigurationDev::class, ProtectedTestController::class)
+@Import(SecurityConfigurationDev::class, JwtValidationIntegrationTest.ProtectedTestController::class)
 class JwtValidationIntegrationTest {
     @LocalServerPort
     private var port: Int = 0
@@ -69,10 +68,10 @@ class JwtValidationIntegrationTest {
 
     private val endpointUrl: String
         get() = "http://localhost:$port/test/jwt-protected"
-}
 
-@RestController
-class ProtectedTestController {
-    @GetMapping("/test/jwt-protected")
-    fun get() = "ok"
+    @RestController
+    class ProtectedTestController {
+        @GetMapping("/test/jwt-protected")
+        fun get() = "ok"
+    }
 }
