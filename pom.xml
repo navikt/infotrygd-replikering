@@ -19,8 +19,8 @@
 		<opentelemetry.version>1.67.0</opentelemetry.version>
 		<kotlin.version>2.4.0</kotlin.version>
 		<tomcat.version>11.0.29</tomcat.version>
-		<token-validation.version>5.0.30</token-validation.version>
-		<mock-oauth2-server.version>7.0.2</mock-oauth2-server.version>
+		<token-validation.version>7.1.9</token-validation.version>
+		<mock-oauth2-server.version>8.1.0</mock-oauth2-server.version>
 		<datasource-proxy.version>1.11.1</datasource-proxy.version>
 		<springdoc-openapi-ui.version>3.2.1</springdoc-openapi-ui.version>
 		<logstash-logback-encoder.version>9.0</logstash-logback-encoder.version>
@@ -220,6 +220,16 @@
 			<id>spring-milestones</id>
 			<name>Spring Milestones</name>
 			<url>https://repo.spring.io/milestone</url>
+		</repository>
+		<repository>
+			<id>github</id>
+			<url>https://maven.pkg.github.com/navikt/token-support</url>
+			<snapshots>
+				<enabled>true</enabled>
+			</snapshots>
+			<releases>
+				<enabled>true</enabled>
+			</releases>
 		</repository>
 	</repositories>
 	<pluginRepositories>

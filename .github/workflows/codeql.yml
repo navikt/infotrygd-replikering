@@ -15,6 +15,7 @@ jobs:
     permissions:
       actions: read
       contents: read
+      packages: read
       security-events: write
 
     strategy:
@@ -33,6 +34,9 @@ jobs:
           distribution: 'temurin'
           java-version: '25'
           cache: maven
+          server-id: github
+          server-username: MAVEN_USERNAME
+          server-password: MAVEN_PASSWORD
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4
@@ -43,6 +47,9 @@ jobs:
       - name: Build Kotlin Backend
         if: ${{ matrix.language == 'java-kotlin' }}
         run: mvn --batch-mode clean package -DskipTests
+        env:
+          MAVEN_USERNAME: x-access-token
+          MAVEN_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4
