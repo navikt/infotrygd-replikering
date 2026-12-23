@@ -1,23 +1,30 @@
 package no.nav.historisk.innsyn
 
-import no.nav.historisk.innsyn.testutil.annotation.IntegrationTest
+import no.nav.historisk.innsyn.testutil.oracle.OracleContainerInitializer
 import no.nav.security.mock.oauth2.MockOAuth2Server
+import no.nav.security.token.support.core.api.ProtectedWithClaims
+import no.nav.security.token.support.core.api.RequiredIssuers
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.web.server.LocalServerPort
+import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.context.annotation.Import
 import org.springframework.http.HttpEntity
 import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpMethod
 import org.springframework.http.HttpStatus
+import org.springframework.test.context.ActiveProfiles
+import org.springframework.test.context.ContextConfiguration
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RestController
 import org.springframework.web.client.HttpClientErrorException
 import org.springframework.web.client.RestTemplate
 
-@IntegrationTest
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@ActiveProfiles("test")
+@ContextConfiguration(initializers = [OracleContainerInitializer::class])
 @Import(SecurityConfigurationDev::class, JwtValidationIntegrationTest.ProtectedTestController::class)
 class JwtValidationIntegrationTest {
     @LocalServerPort
@@ -70,6 +77,7 @@ class JwtValidationIntegrationTest {
         get() = "http://localhost:$port/test/jwt-protected"
 
     @RestController
+    @RequiredIssuers(ProtectedWithClaims(issuer = "azure"))
     class ProtectedTestController {
         @GetMapping("/test/jwt-protected")
         fun get() = "ok"
