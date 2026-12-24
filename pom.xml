@@ -19,10 +19,10 @@
 		<opentelemetry.version>1.67.0</opentelemetry.version>
 		<kotlin.version>2.4.0</kotlin.version>
 		<tomcat.version>11.0.29</tomcat.version>
-		<token-validation.version>7.1.9</token-validation.version>
+		<token-validation.version>7.1.10</token-validation.version>
 		<mock-oauth2-server.version>8.1.0</mock-oauth2-server.version>
-		<datasource-proxy.version>1.11.1</datasource-proxy.version>
-		<springdoc-openapi-ui.version>3.2.1</springdoc-openapi-ui.version>
+		<datasource-proxy.version>1.11.2</datasource-proxy.version>
+		<springdoc-openapi-ui.version>3.3.0</springdoc-openapi-ui.version>
 		<logstash-logback-encoder.version>9.0</logstash-logback-encoder.version>
 		<logback.version>1.6.8</logback.version>
 		<ojdbc11.version>23.26.4.0.0</ojdbc11.version>
