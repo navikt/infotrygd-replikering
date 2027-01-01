@@ -1,3 +1,3 @@
-FROM ghcr.io/navikt/mock-oauth2-server:8.1.0
+FROM ghcr.io/navikt/mock-oauth2-server:8.1.1
 
 COPY config.json /config.json
