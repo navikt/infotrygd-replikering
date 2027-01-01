@@ -22,7 +22,7 @@
 		<token-validation.version>7.1.10</token-validation.version>
 		<mock-oauth2-server.version>8.1.0</mock-oauth2-server.version>
 		<datasource-proxy.version>1.11.2</datasource-proxy.version>
-		<springdoc-openapi-ui.version>3.3.0</springdoc-openapi-ui.version>
+		<springdoc-openapi-ui.version>3.3.1</springdoc-openapi-ui.version>
 		<logstash-logback-encoder.version>9.0</logstash-logback-encoder.version>
 		<logback.version>1.6.8</logback.version>
 		<ojdbc11.version>23.26.4.0.0</ojdbc11.version>
@@ -33,7 +33,7 @@
 			<dependency>
 				<groupId>org.springframework.cloud</groupId>
 				<artifactId>spring-cloud-dependencies</artifactId>
-				<version>2026.0.0</version>
+				<version>2026.0.1</version>
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
